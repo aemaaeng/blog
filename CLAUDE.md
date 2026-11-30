@@ -6,6 +6,7 @@ Astro 7 기반 개인 블로그. 글은 Obsidian으로 `content/`에 쓰고, `ma
 - 정적 파일(이미지 등): https://static.hyemin.dev (R2 버킷 `hyemin-dev-blog-images`)
 - Node 24 (`nvm use 24`). Astro 7은 22.23 이상이 필요하다
 - 로컬 확인: `npm run dev` → http://localhost:4321
+  - Claude Code 안에서 실행하면 Astro 7이 에이전트 환경으로 보고 백그라운드로 띄운다(JSON 한 줄만 출력). 끄기 `npx astro dev stop`, 로그 `npx astro dev logs --follow`. 실행할 때마다 새로 뜨니 다시 켜기 전에 `npx astro dev status`로 확인한다
 - 검색(Pagefind)은 빌드 결과에서만 동작: `npm run build && npm run preview`
 - 빌드 출력은 `public/`(Cloudflare 설정), 정적 파일 입력은 `static/`
 - 이사 기록: `docs/astro-migration.md`
@@ -34,3 +35,4 @@ Astro 7 기반 개인 블로그. 글은 Obsidian으로 `content/`에 쓰고, `ma
 | 스타일 수정                               | [.claude/rules/styling.md](.claude/rules/styling.md)     |
 | 마크다운 처리·기능 수정                   | [.claude/rules/features.md](.claude/rules/features.md)   |
 | 커밋                                      | [.claude/rules/git.md](.claude/rules/git.md)             |
+| push 전 점검·하네스 업데이트 확인         | [.claude/skills/review/](.claude/skills/review/SKILL.md) |

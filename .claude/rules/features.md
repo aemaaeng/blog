@@ -30,6 +30,11 @@ paths:
 - 오노추: 개발 서버에서는 `/api/song`이 없어 MOCK 곡을 쓴다. 실제 사이트에서 API가 실패하면 버튼을 숨긴다. 미리보기 배포에는 Spotify Secret이 없어서 숨겨지는 게 정상이다.
 - Spotify Secret, `.dev.vars`는 읽거나 커밋하지 않는다.
 
+## 캐시 헤더 (`static/_headers`)
+
+- HTML은 `max-age=0, stale-while-revalidate=60`. Cloudflare 기본값(`must-revalidate`)이면 hover로 미리 받은 HTML(prefetch)을 클릭할 때 버리고 다시 받아 페이지 이동이 ~200ms 느렸다.
+- `/_astro/*`(해시 붙은 CSS·JS)는 1년 `immutable`. `/*` 규칙과 값이 쉼표로 합쳐지지 않게 `! Cache-Control`로 먼저 뗀다.
+
 ## 커밋 전 확인
 
 ```bash
