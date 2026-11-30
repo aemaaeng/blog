@@ -54,10 +54,13 @@ date: 2026-08-30
 3. [Figma mcp](https://www.figma.com/ko-kr/mcp-catalog/)
 4. [Chrome devtools mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
 	- 작업물 검증, 디버깅에 유용하게 사용하고 있다. 
-	- 비슷한 툴로 [agent-browser](https://github.com/vercel-labs/agent-browser)도 있는데 아직 둘의 차이를 잘 모르겠다
-5. [Grafana mcp](https://github.com/grafana/mcp-grafana)
+	- 비슷한 툴로 [agent-browser](https://github.com/vercel-labs/agent-browser)도 있는데 아직 둘의 차이를 잘 모르겠다.
+5. [Safari mcp](https://developer.apple.com/documentation/safari-developer-tools/connecting-an-ai-agent-to-safari) @2026-11-30
+	- 최근에 블로그 디버깅하다가 알게 되어서 사용하기 시작했다. 여태 크로스 브라우징 동작 체크하려고 테섭에 배포해왔었는데 이제는 로컬에서도 검증이 가능해져서 유용하게 쓸 것 같다. 팀에도 공유 완료!
+6. [Grafana mcp](https://github.com/grafana/mcp-grafana)
 	- 서비스 장애 및 성능 모니터링할 때 사용하고 있다.
-6. [aws cli](https://aws.amazon.com/ko/cli/)
+7. [aws cli](https://aws.amazon.com/ko/cli/)
 	- 인프라 작업에 사용한다. 조회성 작업에만 쓰고 Create, Update, Delete성 작업은 수행 못하도록 하고 있다. 
 	- [aws login 커맨드](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html#cli-configure-sign-in-login-command)로 aws 콘솔 로그인 후에 세션 연동해서 사용하고 있다. 
+		- 사내 IdC가 도입되어서 이제 로그인 한 번으로 편하게 쓰고 있다. IdC를 안 쓸 땐 항상 얼마 안 지나 세션 만료되어서 계속 재로그인해줘야해서 불편했는데 엄청 편해졌다.. 👍 @2026-11-30
 	- 서버 상태가 안 좋을 때, Cloudfront 트래픽 계산 시 사용
