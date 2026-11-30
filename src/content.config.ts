@@ -13,6 +13,8 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    // 본문에 @날짜 없이 고쳤을 때 업데이트일을 직접 적는 용도 (보통은 본문 @날짜로 자동 계산)
+    updated: z.coerce.date().optional(),
     description: z.string(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

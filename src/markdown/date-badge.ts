@@ -2,7 +2,7 @@
 import type { Root, RootContent, Text } from "mdast"
 
 // 앞이 글자/숫자면 이메일·패키지명 일부로 보고 건너뜀
-const DATE_MENTION = /(^|[^\p{L}\p{N}_@.])@(\d{4})-(\d{2})-(\d{2})(?!\d)/gu
+export const DATE_MENTION = /(^|[^\p{L}\p{N}_@.])@(\d{4})-(\d{2})-(\d{2})(?!\d)/gu
 // 코드 블록·인라인 코드는 별도 노드라 text만 보면 자동으로 제외된다
 const SKIP = new Set(["link", "linkReference"])
 

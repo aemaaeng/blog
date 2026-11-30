@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content"
-import { formatDate } from "../lib/posts"
+import { formatBadgeDate, formatDate, updatedAt } from "../lib/posts"
 
 // "글 목록": 홈은 전체(큰 제목·요약 2줄), 글·태그 페이지 하단은 compact(작은 제목·요약 1줄).
 // 하단 목록에서는 지금 보고 있는 글을 빼지 않고 "현재 글"로 표시한다.
@@ -10,20 +10,28 @@ interface Props {
   compact?: boolean
 }
 const { posts, current, compact = false } = Astro.props
+const items = posts.map((post) => ({ post, updated: updatedAt(post) }))
 ---
 
 <section class:list={["feed", { compact }]}>
   <h2 class="section-label">글 목록</h2>
   <ul>
     {
-      posts.map((post) => (
+      items.map(({ post, updated }) => (
         <li>
           <h3>
             <a href={`/${post.id}`}>{post.data.title}</a>
             {post.id === current && <span class="current-badge">현재 글</span>}
           </h3>
           <p class="desc">{post.data.description}</p>
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <p class="meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            {updated && (
+              <time class="date-badge" datetime={updated.toISOString()}>
+                {formatBadgeDate(updated)} 업데이트
+              </time>
+            )}
+          </p>
         </li>
       ))
     }
@@ -61,11 +69,17 @@ const { posts, current, compact = false } = Astro.props
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  time {
-    display: block;
+  .meta {
+    margin: 0;
     font-size: 0.75rem;
     line-height: 1.4;
     color: var(--text-meta);
+  }
+  /* 덧붙여 쓴 글: 작성일 옆에 마지막 업데이트일 (본문 "추가" 뱃지와 같은 초록 뱃지) */
+  .meta .date-badge {
+    margin-left: 0.4em;
+    font-size: 0.9em;
+    vertical-align: 0.05em;
   }
 
   /* 글 하단: 본문 소제목(h3 1.05rem)보다 커서 글이 이어지는 것처럼 보이지 않게 한 단계 작고 촘촘하게 */
